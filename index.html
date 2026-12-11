@@ -735,15 +735,20 @@
       }
 
       // Wire up giant Play button
+      playBtn.href = uri;
       if (isAndroid) {
-        playBtn.href = geodeUri;
-        playCaption.textContent = "GD закрыт → жми Play. GD уже открыт → жми COPY LINK и переключись в игру.";
+        playCaption.textContent = "Нажми Play, чтобы открыть сразу в GD";
         playBtn.addEventListener("click", () => {
           fallbackCopy(uri);
-          playCaption.textContent = "Скопировано! Открываем Geode...";
+          playCaption.textContent = "Открываем в Geometry Dash...";
         });
+        // Auto-redirect directly into GeometryDashActivity via gdlink://
+        setTimeout(() => {
+          if (!document.hidden) {
+            window.location.href = uri;
+          }
+        }, 150);
       } else {
-        playBtn.href = uri;
         playCaption.textContent = "Нажми Play, чтобы открыть в GD";
         playBtn.addEventListener("click", () => {
           playCaption.textContent = "Открываем в Geometry Dash...";
