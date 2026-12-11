@@ -734,22 +734,14 @@
         return Promise.resolve();
       }
 
-      // Wire up giant Play button + auto-open on Android & PC
-      const noAuto = /[?&]stay\b/i.test(location.search);
+      // Wire up giant Play button
       if (isAndroid) {
         playBtn.href = geodeUri;
-        playCaption.textContent = "Открываем в Geode... (или нажми Play)";
+        playCaption.textContent = "GD закрыт → жми Play. GD уже открыт → жми COPY LINK и переключись в игру.";
         playBtn.addEventListener("click", () => {
-          // Copy synchronously during user gesture so native geode-launcher://main opens cleanly!
           fallbackCopy(uri);
-          playCaption.textContent = "Скопировано! Запускаем Geode...";
+          playCaption.textContent = "Скопировано! Открываем Geode...";
         });
-        if (!noAuto) {
-          setTimeout(() => {
-            fallbackCopy(uri);
-            window.location.href = geodeUri;
-          }, 300);
-        }
       } else {
         playBtn.href = uri;
         playCaption.textContent = "Нажми Play, чтобы открыть в GD";
